@@ -1,0 +1,46 @@
+package myspring.di.xml;
+
+import java.util.List;
+
+public class Hello {
+	String name;
+	Printer printer;
+	List<String> names;
+
+	public Hello() {
+		System.out.println(this.getClass().getName() + "기본생성자 생성됨!");
+	}
+
+	public Hello(String name, Printer printer) {
+		System.out.println(this.getClass().getName() + "오버로딩 생성자 생성됨!");
+		this.name = name;
+		this.printer = printer;
+	}
+
+	public List<String> getNames() {
+		return this.names;
+	}
+
+	public void setNames(List<String> list) {
+		System.out.println("setName() 메서드 생성됨!"+ name );
+		this.names = list;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setPrinter(Printer printer) {
+		System.out.println("setPrinter() 메서드 생성됨!"+ printer );
+		this.printer = printer;
+	}
+
+	public String sayHello() {
+		return "Hello " + name;
+	}
+
+	public void print() {
+		this.printer.print(sayHello());
+	}
+
+}
